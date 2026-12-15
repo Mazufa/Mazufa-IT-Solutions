@@ -38,3 +38,6 @@ No deployment, account changes, DNS changes or paid listings without explicit ap
 - [~] Draft SVG logo, service finder, mobile navigation and Open Graph metadata implemented.
 - [~] Bilingual support information and official RustDesk website link implemented; live integration and platform verification outstanding.
 - [ ] Contact backend, legal pages, portfolio, deployment and acceptance tests outstanding.
+
+## Latest release preparation
+Added quote input validation and five unit tests, bilingual legal drafts linked in the footer, static security headers and Cloudflare preview instructions. Contact collection remains disabled. Full build and Vitest execution are unverified: local npm registry DNS resolution failed (EAI_AGAIN). Legal approval, contact delivery, deployment and support acceptance remain outstanding.
