@@ -1,0 +1,11 @@
+# Release checklist
+- [ ] Verify approved Cloudflare Pages project and canonical URL.
+- [ ] Run npm install, npm run check, npm test, npm run build.
+- [ ] Verify mobile layouts, keyboard navigation and contrast.
+- [ ] Approve branding, pricing and legal identity.
+- [ ] Confirm privacy notice, retention and contact provider before collecting data.
+- [ ] Verify Oracle commercial terms; do not modify existing infrastructure or email DNS.
+- [ ] Review official RustDesk licensing and platform capabilities; customer-initiated support only.
+- [ ] Verify support availability and session termination on each platform.
+- [ ] Remove prelaunch robots exclusion only after release approval.
+- [ ] No fabricated portfolio references.
