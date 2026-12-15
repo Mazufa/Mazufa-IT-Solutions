@@ -1,0 +1,22 @@
+---
+import { services } from "../data/services";
+const { locale } = Astro.props as {locale:"fi"|"en"};
+const fi = locale === "fi";
+---
+<section class="container py-12" id="finder">
+<div class="surface p-6 md:p-10">
+<h2 class="text-3xl font-bold">{fi?"Löydä sopiva IT-palvelu":"Find your IT service"}</h2>
+<p class="muted mt-2">{fi?"Valitse tarpeesi. Suositus perustuu palveluluetteloon, ei tekoälydiagnoosiin.":"Choose your need. Recommendations use the service catalogue, not AI diagnosis."}</p>
+<label class="block mt-5" for="service-choice">{fi?"Palvelu":"Service"}</label>
+<select id="service-choice" class="mt-2 w-full rounded-lg border p-3" style="background:var(--surface);color:var(--text);border-color:var(--line)">
+{services.map(s=><option value={s.id} data-price={s.price} data-description={s.description[locale]}>{s.title[locale]}</option>)}
+</select>
+<p id="service-result" class="mt-4" aria-live="polite"></p>
+<p class="muted text-sm">{fi?"Alustava alkaen-hinta, ei sitova tarjous.":"Preliminary starting price, not a binding quote."}</p>
+</div></section>
+<script>
+const choice=document.querySelector<HTMLSelectElement>("#service-choice");
+const result=document.querySelector<HTMLElement>("#service-result");
+function update(){const option=choice?.selectedOptions[0];if(option&&result)result.textContent=option.dataset.price+" — "+option.dataset.description;}
+choice?.addEventListener("change",update);update();
+</script>
