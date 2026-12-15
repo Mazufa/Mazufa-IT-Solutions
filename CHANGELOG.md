@@ -14,3 +14,6 @@
 - Added draft brand icon, Open Graph metadata and mobile navigation improvements.
 - Added release checklist and prelaunch robots exclusion.
 - Build and runtime tests remain unverified.
+
+## Latest release preparation
+Added quote input validation and five unit tests, bilingual legal drafts linked in the footer, static security headers and Cloudflare preview instructions. Contact collection remains disabled. Full build and Vitest execution are unverified: local npm registry DNS resolution failed (EAI_AGAIN). Legal approval, contact delivery, deployment and support acceptance remain outstanding.
