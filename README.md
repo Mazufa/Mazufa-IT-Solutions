@@ -1,40 +1,53 @@
 # Mazufa IT Solutions
-Private commercial IT services project. Status: planning, no live service yet.
 
-## Scope
-Bilingual Finnish/English website, responsive light/dark theme, contact and quote forms, privacy notice, terms, SEO and portfolio. Starting price proposals: Windows remote support €29, PC optimization €49, backup plan €49, PowerShell automation €49, Linux setup €79, Docker €79, AI workflows €99, web maintenance €29/month, ongoing IT €49/month. Prices not final.
+Private commercial IT services project. The website foundation is under active development; no live service or public deployment is available yet.
 
-## Stack
-Astro, TypeScript, Tailwind CSS, Cloudflare Pages and Functions, Turnstile, GitHub Actions. RustDesk only with explicit per-session consent, visible connection and termination controls; no unattended access. Ubuntu LTS and Docker on a separate approved host if needed. Do not modify existing mail DNS or VPS. Verify Oracle account eligibility and commercial licensing first.
+## Implemented on the feature branch
 
-## Roadmap (28 tasks)
-- [ ] Repository structure
-- [ ] Logo and brand
-- [ ] Astro/TypeScript/Tailwind
-- [ ] Light/dark theme
-- [ ] Nine service descriptions and prices
-- [ ] Finnish/English
-- [ ] Contact/quote forms
-- [ ] Privacy and terms
-- [ ] SEO
-- [ ] Test and publish
-- [ ] Fiverr
-- [ ] Upwork
-- [ ] Freelancer.com
-- [ ] Tori
-- [ ] Facebook
-- [ ] Gumroad
-- [ ] GitHub Sponsors
-- [ ] Check Oracle terms
-- [ ] Separate approved VPS
-- [ ] Ubuntu LTS
-- [ ] Server security
-- [ ] RustDesk license review
-- [ ] Server solution
-- [ ] Encrypted connection
-- [ ] Explicit consent
-- [ ] Download page and instructions
-- [ ] Website integration
-- [ ] Functional and security testing
+- Astro 5 + TypeScript strict-mode project foundation.
+- Tailwind CSS v4 through the Vite plugin.
+- Finnish and English landing pages with a shared responsive layout.
+- Nine service descriptions and preliminary prices from the project brief.
+- Light/dark theme toggle with saved local preference.
+- Accessible navigation labels and keyboard focus styling.
+- GitHub Actions workflow for Astro validation and production build.
 
-Initial cost target €0; no guaranteed revenue. Verify tax, pension, benefits and debt adjustment obligations before paid work. Proposed URL mazufa-it-solutions.pages.dev, availability unverified.
+## Not implemented yet
+
+Contact/quote form processing, Turnstile verification, privacy notice, terms of service, portfolio, SEO metadata beyond basic descriptions, final logo/brand assets, RustDesk download/integration, Cloudflare Pages deployment and operational server infrastructure remain outstanding. The contact section intentionally does not publish an unverified email address or collect personal data.
+
+## Services and preliminary prices
+
+| Service | Starting price |
+|---|---:|
+| Windows remote support | €29 |
+| PC optimization | €49 |
+| Backup planning | €49 |
+| PowerShell automation | €49 |
+| Linux setup | €79 |
+| Docker setup | €79 |
+| AI workflows | €99 |
+| Website maintenance | €29/month |
+| Ongoing IT support | €49/month |
+
+Prices are proposals, not final offers. Scope and price must be agreed before work begins.
+
+## Technology
+
+Astro, TypeScript, Tailwind CSS v4, Cloudflare Pages and Functions (planned), Turnstile (planned), GitHub Actions. Rust, PowerShell, Bash, Ubuntu LTS and Docker may be used where appropriate. RustDesk remote support requires visible, session-specific customer consent; no unattended access.
+
+## Development
+
+See [AGENTS.md](AGENTS.md), [TASKS.md](TASKS.md), [ROADMAP.md](ROADMAP.md), [ARCHITECTURE.md](ARCHITECTURE.md), [TECH_STACK.md](TECH_STACK.md), [CHANGELOG.md](CHANGELOG.md), [SECURITY.md](SECURITY.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Run locally:
+
+```sh
+npm install
+npm run check
+npm run build
+```
+
+## Operating constraints
+
+Initial cost target is €0; revenue is not guaranteed. Do not change existing email DNS or the existing Oracle server. A separate VPS requires terms approval. Verify platform fees and terms before listing services. Verify tax, invoicing, pension earnings limits, benefits and debt-adjustment obligations before paid activity. Do not publish fictitious testimonials or customer references.
