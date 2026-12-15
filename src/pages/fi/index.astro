@@ -1,5 +1,7 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import ServiceFinder from "../../components/ServiceFinder.astro";
+import SupportGuide from "../../components/SupportGuide.astro";
 import {services} from "../../data/services";
 ---
 <SiteLayout title="IT-palvelut" description="Asiakaslähtöiset IT-palvelut Suomessa. Etätuki, optimointi, varmuuskopiointi ja automaatio." locale="fi">
@@ -10,5 +12,7 @@ import {services} from "../../data/services";
 </div><aside class="surface p-7"><p class="text-sm font-semibold muted">TOIMINTAPERIAATE</p><p class="mt-3 text-2xl font-semibold">Läpinäkyvästi. Turvallisesti. Yhdessä sovitusti.</p><p class="muted mt-3">Etätuki toteutetaan vain asiakkaan näkyvällä, istuntokohtaisella suostumuksella. Ei valvomatonta pääsyä.</p></aside></section>
 <section id="services" class="py-16" style="background:var(--surface)"><div class="container"><div class="mb-9 max-w-2xl"><p class="text-sm font-bold uppercase tracking-widest" style="color:var(--accent)">PALVELUT</p><h2 class="mt-2 text-3xl font-bold">IT-palvelut selkeällä hinnoittelulla</h2><p class="muted mt-3">Alla olevat hinnat ovat alustavia alkaen-hintoja. Lopullinen hinta ja työn sisältö vahvistetaan tarjouksessa.</p></div>
 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{services.map((service)=><article class="surface p-6"><h3 class="text-lg font-semibold">{service.title.fi}</h3><p class="muted mt-2 min-h-16">{service.description.fi}</p><p class="mt-4 text-xl font-bold" style="color:var(--accent)">{service.price}</p></article>)}</div></div></section>
+<ServiceFinder locale="fi"/>
+<SupportGuide locale="fi"/>
 <section id="contact" class="container py-20"><div class="surface max-w-3xl p-8 md:p-10"><p class="text-sm font-bold uppercase tracking-widest" style="color:var(--accent)">YHTEYDENOTTO</p><h2 class="mt-2 text-3xl font-bold">Kerro, missä tarvitset apua.</h2><p class="muted mt-3">Yhteydenottolomakkeen turvallinen palvelinpuolen toteutus ja roskapostisuojaus tehdään ennen julkaisua. Toistaiseksi voit pyytää lisätietoja sähköpostitse.</p><p class="mt-6 text-sm muted">Sähköpostiosoite julkaistaan vasta, kun käytettävä osoite ja roskapostisuojaus on vahvistettu.</p></div></section>
 </main></SiteLayout>
