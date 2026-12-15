@@ -51,3 +51,6 @@ npm run build
 ## Operating constraints
 
 Initial cost target is €0; revenue is not guaranteed. Do not change existing email DNS or the existing Oracle server. A separate VPS requires terms approval. Verify platform fees and terms before listing services. Verify tax, invoicing, pension earnings limits, benefits and debt-adjustment obligations before paid activity. Do not publish fictitious testimonials or customer references.
+
+## Release preparation
+Added bilingual interactive service selection, platform-specific support information, draft SVG brand, mobile navigation improvements and prelaunch indexing exclusion. No remote-control integration or live contact endpoint is enabled. See docs/RELEASE-CHECKLIST.md.
