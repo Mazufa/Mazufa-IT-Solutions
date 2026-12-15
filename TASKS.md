@@ -33,3 +33,8 @@ Status: [x] implemented in feature branch; [~] partial/in progress; [ ] not impl
 28. [ ] Functional and security testing.
 
 No deployment, account changes, DNS changes or paid listings without explicit approval.
+
+## Release preparation update
+- [~] Draft SVG logo, service finder, mobile navigation and Open Graph metadata implemented.
+- [~] Bilingual support information and official RustDesk website link implemented; live integration and platform verification outstanding.
+- [ ] Contact backend, legal pages, portfolio, deployment and acceptance tests outstanding.
