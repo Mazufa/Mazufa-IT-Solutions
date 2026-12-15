@@ -1,0 +1,25 @@
+---
+import "../styles/global.css";
+interface Props { title:string; description:string; locale:"fi"|"en"; }
+const {title,description,locale}=Astro.props;
+const otherLocale=locale==="fi"?"en":"fi";
+---
+<!doctype html>
+<html lang={locale}>
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><meta name="theme-color" content="#f7f8fa"/>
+<title>{title} | Mazufa IT Solutions</title>
+<script is:inline>/* initialize theme before paint */(()=>{const saved=localStorage.getItem("mazufa-theme");const preferred=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=saved||preferred})()</script>
+</head>
+<body>
+<header class="border-b" style="border-color:var(--line)"><div class="container flex min-h-20 items-center justify-between gap-4">
+<a href={locale==="fi"?"/fi/":"/en/"} class="text-lg font-bold no-underline">MAZUFA <span style="color:var(--accent)">IT SOLUTIONS</span></a>
+<nav class="flex items-center gap-3 text-sm" aria-label={locale==="fi"?"Päänavigaatio":"Main navigation"}>
+<a href={locale==="fi"?"/fi/#services":"/en/#services"}>{locale==="fi"?"Palvelut":"Services"}</a><a href={locale==="fi"?"/fi/#contact":"/en/#contact"}>{locale==="fi"?"Yhteys":"Contact"}</a>
+<a class="rounded-md border px-2 py-1" style="border-color:var(--line)" href={locale==="fi"?"/en/":"/fi/"}>{otherLocale.toUpperCase()}</a>
+<button id="theme-toggle" class="rounded-md border px-2 py-1" style="border-color:var(--line)" type="button" aria-label={locale==="fi"?"Vaihda teemaa":"Toggle theme"}>◐</button>
+</nav></div></header>
+<slot/>
+<footer class="mt-20 border-t py-8 text-sm muted" style="border-color:var(--line)"><div class="container flex flex-wrap justify-between gap-3"><span>© {new Date().getFullYear()} Mazufa IT Solutions</span><span>{locale==="fi"?"Selkeää ja asiakkaan hyväksymää IT-apua.":"Clear IT support, delivered with customer consent."}</span></div></footer>
+<script>const button=document.querySelector<HTMLButtonElement>("#theme-toggle");button?.addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=next;localStorage.setItem("mazufa-theme",next)})</script>
+</body></html>
