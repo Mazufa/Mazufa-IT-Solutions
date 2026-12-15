@@ -22,6 +22,6 @@ const otherLocale=locale==="fi"?"en":"fi";
 <button id="theme-toggle" class="rounded-md border px-2 py-1" style="border-color:var(--line)" type="button" aria-label={locale==="fi"?"Vaihda teemaa":"Toggle theme"}>◐</button>
 </nav></div></header>
 <slot/>
-<footer class="mt-20 border-t py-8 text-sm muted" style="border-color:var(--line)"><div class="container flex flex-wrap justify-between gap-3"><span>© {new Date().getFullYear()} Mazufa IT Solutions</span><span>{locale==="fi"?"Selkeää ja asiakkaan hyväksymää IT-apua.":"Clear IT support, delivered with customer consent."}</span></div></footer>
+<footer class="mt-20 border-t py-8 text-sm muted" style="border-color:var(--line)"><div class="container flex flex-wrap justify-between gap-3"><a href={`/${locale}/privacy/`}>{locale==="fi"?"Tietosuoja":"Privacy"}</a><a href={`/${locale}/terms/`}>{locale==="fi"?"Palveluehdot":"Terms"}</a><span>© {new Date().getFullYear()} Mazufa IT Solutions</span><span>{locale==="fi"?"Selkeää ja asiakkaan hyväksymää IT-apua.":"Clear IT support, delivered with customer consent."}</span></div></footer>
 <script>const button=document.querySelector<HTMLButtonElement>("#theme-toggle");button?.addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=next;try{localStorage.setItem("mazufa-theme",next)}catch{}})</script>
 </body></html>
