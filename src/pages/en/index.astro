@@ -2,6 +2,8 @@
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import ServiceFinder from "../../components/ServiceFinder.astro";
 import SupportGuide from "../../components/SupportGuide.astro";
+import ContactForm from "../../components/ContactForm.astro";
+import Portfolio from "../../components/Portfolio.astro";
 import {services} from "../../data/services";
 ---
 <SiteLayout title="IT services" description="Customer-focused IT services in Finland. Remote support, optimization, backup planning and automation." locale="en">
@@ -14,5 +16,6 @@ import {services} from "../../data/services";
 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{services.map((service)=><article class="surface p-6"><h3 class="text-lg font-semibold">{service.title.en}</h3><p class="muted mt-2 min-h-16">{service.description.en}</p><p class="mt-4 text-xl font-bold" style="color:var(--accent)">{service.price}</p></article>)}</div></div></section>
 <ServiceFinder locale="en"/>
 <SupportGuide locale="en"/>
-<section id="contact" class="container py-20"><div class="surface max-w-3xl p-8 md:p-10"><p class="text-sm font-bold uppercase tracking-widest" style="color:var(--accent)">CONTACT</p><h2 class="mt-2 text-3xl font-bold">Tell us what you need help with.</h2><p class="muted mt-3">A secure server-side contact form and spam protection will be implemented before launch. The contact channel will be published after the address and spam controls are verified.</p></div></section>
+<Portfolio locale="en"/>
+<ContactForm locale="en"/>
 </main></SiteLayout>
