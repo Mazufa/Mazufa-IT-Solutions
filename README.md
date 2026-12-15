@@ -54,3 +54,6 @@ Initial cost target is €0; revenue is not guaranteed. Do not change existing e
 
 ## Release preparation
 Added bilingual interactive service selection, platform-specific support information, draft SVG brand, mobile navigation improvements and prelaunch indexing exclusion. No remote-control integration or live contact endpoint is enabled. See docs/RELEASE-CHECKLIST.md.
+
+## Latest release preparation
+Added quote input validation and five unit tests, bilingual legal drafts linked in the footer, static security headers and Cloudflare preview instructions. Contact collection remains disabled. Full build and Vitest execution are unverified: local npm registry DNS resolution failed (EAI_AGAIN). Legal approval, contact delivery, deployment and support acceptance remain outstanding.
