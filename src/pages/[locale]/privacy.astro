@@ -1,0 +1,9 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+export function getStaticPaths(){return [{params:{locale:"fi"}},{params:{locale:"en"}}];}
+const locale=Astro.params.locale as "fi"|"en";
+const fi=locale==="fi";
+---
+<SiteLayout title={fi?"Tietosuoja":"Privacy"} description={fi?"Tietosuojaluonnos":"Draft privacy notice"} locale={locale}>
+<main class="container py-12"><article class="surface p-8"><h1 class="text-3xl font-bold">{fi?"Tietosuojaselosteen luonnos":"Draft privacy notice"}</h1><p class="mt-4">{fi?"Sivusto on kehitysvaiheessa. Teemavalinta tallennetaan paikallisesti selaimeen. Yhteydenottotietojen kerääminen ei ole käytössä.":"The site is in development. Theme preference is stored locally in the browser. Contact data collection is not enabled."}</p><p class="mt-4">{fi?"Ennen julkaisua vahvistetaan rekisterinpitäjä, yhteystiedot, käsittelyperusteet, palveluntarjoajat, säilytysajat ja rekisteröidyn oikeuksien toteuttaminen.":"Before launch, confirm the controller, contact details, lawful bases, processors, retention and data subject rights procedures."}</p></article></main>
+</SiteLayout>

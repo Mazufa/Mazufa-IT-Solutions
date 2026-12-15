@@ -1,0 +1,2 @@
+# Support acceptance
+Use official vendor applications and customer-initiated appointments only. Verify licensing and platform availability. Test on owned test devices: visible consent, session termination, no persistent access, no recording by default. Android capabilities vary; iOS guided support/screen sharing only. No live support server is provisioned.

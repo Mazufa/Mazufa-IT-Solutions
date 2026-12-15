@@ -1,0 +1,4 @@
+---
+const {locale}=Astro.props as {locale:"fi"|"en"};const fi=locale==="fi";
+---
+<section class="container py-12" id="portfolio"><h2 class="text-3xl font-bold">{fi?"Projektit ja osaaminen":"Projects and capabilities"}</h2><p class="muted mt-3">{fi?"Kehitysprojektit, eivät asiakasreferenssejä.":"Development projects, not customer references."}</p><div class="grid gap-4 mt-6 md:grid-cols-2"><article class="surface p-6"><h3 class="font-bold">Mazufa IT Solutions</h3><p>{fi?"Kaksikielinen Astro-verkkosivusto, kehitysvaiheessa.":"Bilingual Astro website, under development."}</p></article><article class="surface p-6"><h3 class="font-bold">Mazufa AutoIncome</h3><p>{fi?"Rust-pohjainen offline-kannattavuuslaskennan prototyyppi.":"Rust-based offline profitability prototype."}</p></article></div></section>

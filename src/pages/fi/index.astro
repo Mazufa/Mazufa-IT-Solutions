@@ -1,0 +1,21 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import ServiceFinder from "../../components/ServiceFinder.astro";
+import SupportGuide from "../../components/SupportGuide.astro";
+import ContactForm from "../../components/ContactForm.astro";
+import Portfolio from "../../components/Portfolio.astro";
+import {services} from "../../data/services";
+---
+<SiteLayout title="IT-palvelut" description="Asiakaslähtöiset IT-palvelut Suomessa. Etätuki, optimointi, varmuuskopiointi ja automaatio." locale="fi">
+<main>
+<section class="container grid gap-10 py-20 md:grid-cols-[1.3fr_.7fr] md:items-center"><div>
+<p class="mb-3 text-sm font-bold uppercase tracking-[.18em]" style="color:var(--accent)">MAZUFA IT SOLUTIONS</p><h1 class="max-w-3xl text-4xl font-bold tracking-tight md:text-6xl">Teknologiaa, joka tekee arjesta sujuvampaa.</h1>
+<p class="muted mt-6 max-w-2xl text-lg">Käytännöllistä IT-apua, automaatiota ja teknistä suunnittelua yksityishenkilöille ja pienyrityksille. Työn laajuus ja toteutus sovitaan aina etukäteen.</p><div class="mt-8 flex flex-wrap gap-3"><a class="button" href="#contact">Pyydä tarjous</a><a class="button secondary" href="#services">Tutustu palveluihin</a></div>
+</div><aside class="surface p-7"><p class="text-sm font-semibold muted">TOIMINTAPERIAATE</p><p class="mt-3 text-2xl font-semibold">Läpinäkyvästi. Turvallisesti. Yhdessä sovitusti.</p><p class="muted mt-3">Etätuki toteutetaan vain asiakkaan näkyvällä, istuntokohtaisella suostumuksella. Ei valvomatonta pääsyä.</p></aside></section>
+<section id="services" class="py-16" style="background:var(--surface)"><div class="container"><div class="mb-9 max-w-2xl"><p class="text-sm font-bold uppercase tracking-widest" style="color:var(--accent)">PALVELUT</p><h2 class="mt-2 text-3xl font-bold">IT-palvelut selkeällä hinnoittelulla</h2><p class="muted mt-3">Alla olevat hinnat ovat alustavia alkaen-hintoja. Lopullinen hinta ja työn sisältö vahvistetaan tarjouksessa.</p></div>
+<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{services.map((service)=><article class="surface p-6"><h3 class="text-lg font-semibold">{service.title.fi}</h3><p class="muted mt-2 min-h-16">{service.description.fi}</p><p class="mt-4 text-xl font-bold" style="color:var(--accent)">{service.price}</p></article>)}</div></div></section>
+<ServiceFinder locale="fi"/>
+<SupportGuide locale="fi"/>
+<Portfolio locale="fi"/>
+<ContactForm locale="fi"/>
+</main></SiteLayout>

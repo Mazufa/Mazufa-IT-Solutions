@@ -1,0 +1,14 @@
+---
+const {locale}=Astro.props as {locale:"fi"|"en"};
+const fi=locale==="fi";
+---
+<section id="support" class="container py-12">
+<div class="surface p-6 md:p-10">
+<h2 class="text-3xl font-bold">{fi?"Etätukikeskus":"Support centre"}</h2>
+<p class="muted mt-3">{fi?"Etätuki sovitaan erikseen. Älä lähetä salasanoja tai tunnuslukuja. Voit keskeyttää istunnon milloin tahansa.":"Support is arranged separately. Never send passwords or PINs. You may stop a session at any time."}</p>
+<div class="grid gap-3 mt-6 sm:grid-cols-2">
+{["Windows","macOS","Linux","Android","iPhone / iPad"].map(platform=><details class="surface p-4"><summary class="font-semibold cursor-pointer">{platform}</summary><p class="muted mt-3">{platform==="iPhone / iPad"?(fi?"Ohjattu vianmääritys ja käyttöjärjestelmän sallima näytönjako.":"Guided troubleshooting and OS-supported screen sharing."):(fi?"Sovi tukiaika. Käytä vain virallista sovellusta ja hyväksy jokainen istunto itse.":"Arrange a support appointment. Use official applications only and approve each session yourself.")}</p></details>)}
+</div>
+<a class="button secondary mt-6" href="https://rustdesk.com/" rel="noopener noreferrer">{fi?"RustDeskin virallinen sivusto":"Official RustDesk website"}</a>
+<p class="muted text-sm mt-4">{fi?"Palvelun saatavuus ja alustakohtaiset ominaisuudet vahvistetaan ennen käyttöönottoa.":"Availability and platform capabilities must be verified before launch."}</p>
+</div></section>
