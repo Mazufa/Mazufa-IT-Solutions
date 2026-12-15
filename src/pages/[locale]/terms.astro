@@ -1,0 +1,9 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+export function getStaticPaths(){return [{params:{locale:"fi"}},{params:{locale:"en"}}];}
+const locale=Astro.params.locale as "fi"|"en";
+const fi=locale==="fi";
+---
+<SiteLayout title={fi?"Palveluehdot":"Terms"} description={fi?"Palveluehtojen luonnos":"Draft service terms"} locale={locale}>
+<main class="container py-12"><article class="surface p-8"><h1 class="text-3xl font-bold">{fi?"Palveluehtojen luonnos":"Draft service terms"}</h1><p class="mt-4">{fi?"Hinnat ovat alustavia. Työn sisältö, hinta ja aikataulu sovitaan ennen tilausta. Etätuki edellyttää asiakkaan istuntokohtaista suostumusta.":"Prices are preliminary. Scope, price and schedule are agreed before ordering. Remote support requires session-specific customer consent."}</p><p class="mt-4">{fi?"Yritystiedot, laskutus, peruutusehdot ja kuluttajansuoja tarkistetaan ennen kaupallista julkaisua.":"Business identity, invoicing, cancellation terms and consumer protection must be reviewed before commercial launch."}</p></article></main>
+</SiteLayout>
