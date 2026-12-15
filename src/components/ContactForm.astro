@@ -1,0 +1,27 @@
+---
+const {locale}=Astro.props as {locale:"fi"|"en"};
+const fi=locale==="fi";
+const key=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const enabled=import.meta.env.PUBLIC_CONTACT_ENABLED==="true"&&!!key;
+---
+<section id="contact" class="container py-12"><div class="surface p-6 md:p-10">
+<h2 class="text-3xl font-bold">{fi?"Pyydä tarjous":"Request a quote"}</h2>
+{enabled?<form id="quote-form" class="grid gap-4 mt-6" data-fi={String(fi)}>
+<label>{fi?"Sähköposti":"Email"}<input name="email" type="email" required maxlength="254" class="block w-full border rounded p-3"/></label>
+<label>{fi?"Kuvaile tarvetta (ei salasanoja tai arkaluonteisia tietoja)":"Describe your request (no passwords or sensitive data)"}<textarea name="message" required minlength="10" maxlength="2000" class="block w-full border rounded p-3"></textarea></label>
+<label><input name="consent" type="checkbox" required/> {fi?"Olen lukenut tietosuojaselosteen":"I have read the privacy notice"} <a href={`/${locale}/privacy/`}>{fi?"Tietosuoja":"Privacy"}</a></label>
+<div class="cf-turnstile" data-sitekey={key} data-action="contact"></div>
+<button class="button" type="submit">{fi?"Lähetä":"Send"}</button><p role="status" id="quote-status"></p>
+</form>:<p class="muted mt-4">{fi?"Yhteydenotto avataan hyväksytyn käyttöönoton jälkeen.":"Contact opens after approved deployment."}</p>}
+{enabled&&<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+</div></section>
+<script>
+const form=document.querySelector<HTMLFormElement>("#quote-form");
+form?.addEventListener("submit",async e=>{
+ e.preventDefault();const status=document.querySelector("#quote-status");const button=form.querySelector("button");if(!status||!button)return;
+ const fi=form.dataset.fi==="true";const data=new FormData(form);button.disabled=true;
+ try{const response=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:data.get("email"),message:data.get("message"),consent:data.has("consent"),token:data.get("cf-turnstile-response")})});if(!response.ok)throw Error();status.textContent=fi?"Viesti lähetetty.":"Message sent.";form.reset();}
+ catch{status.textContent=fi?"Lähetys epäonnistui. Yritä uudelleen.":"Delivery failed. Try again.";}
+ finally{button.disabled=false;(window as Window & {turnstile?:{reset:()=>void}}).turnstile?.reset();}
+});
+</script>
